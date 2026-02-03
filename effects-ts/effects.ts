@@ -19,8 +19,10 @@ export type HandlerMap<E extends Effect> = {
         | Promise<Extract<E, { kind: K }>["_next"] | E>;
 };
 
-export async function* handle<E extends Effect, T, EProg extends E>(
-    program: AsyncGenerator<EProg, T, unknown>,
+export type Program<Return, Effects> = AsyncGenerator<Effects, Return, unknown>;
+
+export async function* handle<E extends Effect, R, E0 extends E>(
+    program: Program<R, E0>,
     handlers: Partial<HandlerMap<E>>,
 ) {
     let nextVal: unknown;
@@ -44,8 +46,8 @@ export async function* handle<E extends Effect, T, EProg extends E>(
     }
 }
 
-export async function execute<E extends Effect, T, EProg extends E>(
-    program: AsyncGenerator<EProg, T, unknown>,
+export async function execute<E extends Effect, T, E0 extends E>(
+    program: Program<T, E0>,
     handlers: Partial<HandlerMap<E>>,
 ) {
     let nextVal: unknown;
